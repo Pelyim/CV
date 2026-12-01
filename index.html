@@ -13,23 +13,23 @@
 		<style>
 			.photo-stack-container {
 				position: relative;
-				/* 核心：设置为相对定位，作为图片绝对定位的参考 */
+				/* Core: relative positioning, the reference for the absolutely positioned images */
 				width: 100%;
 				height: 200px;
-				/* 根据图片数量和大小调整高度 */
+				/* Adjust height to the number and size of the images */
 				margin: 30px auto;
 			
 			}
 
 			.stacked-photo {
 				position: absolute;
-				/* 核心：脱离文档流，实现叠放 */
+				/* Core: take out of document flow to enable stacking */
 				width: 200px;
 				height: auto;
 				box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
 				border-radius: 8px;
 				transition: transform 0.5s ease-in-out, z-index 0.5s ease-in-out, opacity 0.5s ease-in-out;
-				/* 初始样式：设置为透明，等待JS加载后显示 */
+				/* Initial style: semi-transparent until JS has positioned the photos */
 				opacity: 0.7;
 				
 			}
@@ -45,7 +45,7 @@
 			html {
 				margin: 0;
 				padding: 0;
-				font-family: Arial, sans-serif;
+				font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 				scroll-behavior: smooth;
 			}
 
@@ -342,7 +342,7 @@
 
 			.scroll-down {
 				position: absolute;
-				bottom: 100px;
+				bottom: 150px;
 				left: 50%;
 				transform: translateX(-50%);
 				cursor: pointer;
@@ -352,24 +352,25 @@
 			@keyframes bounce {
 				0% {
 					transform: translate(-50%, 0);
-					opacity: 0.3;
+					opacity: 0.65;
 				}
 
 				40% {
-					transform: translate(-50%, -10px);
+					transform: translate(-50%, -20px);
 					opacity: 0.9;
 				}
 
 				60% {
-					transform: translate(-50%, -5px);
-					opacity: 0.3;
+					transform: translate(-50%, -10px);
+					opacity: 0.65;
 				}
 			}
 
 			.scroll-down svg {
-				width: 50px;
-				height: 50px;
+				width: 90px;
+				height: 65px;
 				fill: white;
+				filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
 			}
 			/* ----- Contact Section ----- */
 
@@ -379,35 +380,35 @@
     align-items: center;
     padding: 60px 50px;
     
-    /* 使用渐变背景 */
+    /* Use a gradient background */
     background-image: linear-gradient(to bottom, rgba(51, 51, 51, 0), rgba(51, 51, 51, 1));
-    /* 将原有的 background-color: #333; 替换或删除 */
+    /* Replaces the original background-color: #333; */
     
     color: #fff;
     flex-wrap: wrap;
 	position: relative;
 	;
 }
-/* 包含联系信息的区域 */
+/* Area containing the contact information */
 .contact-content {
-	display: flex; /* 内部也使用 Flexbox */
-	align-items: center; /* 垂直居中对齐 */
+	display: flex; /* Flexbox is also used inside */
+	align-items: center; /* Vertically centered */
 	flex-grow: 1;
 	position: relative;
-	z-index: 1000;/* 允许这个区域占用更多空间 */
+	z-index: 1000;/* Allow this area to take up more space */
 }
 
-/* 联系方式的链接图标和文字 */
+/* Contact link icons and text */
 .contact-links {
-	display: flex; /* 让图标和文字并排显示 */
-	gap: 20px; /* 增加图标之间的间距 */
+	display: flex; /* Show icon and text side by side */
+	gap: 20px; /* Increase the spacing between icons */
 }
 
 .contact-links a {
 	color: #fff;
 	text-decoration: none;
 	transition: color 0.3s;
-	display: flex; /* 让图标和文本垂直排列 */
+	display: flex; /* Stack icon and text vertically */
 	flex-direction: column;
 	align-items: center;
 }
@@ -417,21 +418,21 @@
 }
 
 .contact-links .icon {
-	font-size: 1em; /* 保持图标大小不变 */
-	margin-bottom: 3px; /* 图标下方留出一点空间 */
+	font-size: 1em; /* Keep icon size unchanged */
+	margin-bottom: 3px; /* Leave a little space below the icon */
 }
 
-/* 底部版权信息 */
+/* Footer copyright information */
 .contact-section p {
 	margin: 0;
 	font-size: 0.6em;
 	color: rgba(255, 255, 255, 0.7);
 }
 
-/* 响应式设计：在小屏幕上，内容改为上下排列 */
+/* Responsive design: on small screens, content stacks vertically */
 @media (max-width: 768px) {
 	.contact-section {
-		flex-direction: column; /* 在小屏幕上改为垂直排列 */
+		flex-direction: column; /* Stack vertically on small screens */
 		text-align: center;
 	}
 
@@ -444,6 +445,17 @@
 		justify-content: center;
 	}
 }
+
+			/* ===== Language Switcher ===== */
+			.lang-switch { display: flex; gap: 4px; }
+			.lang-switch button {
+				border: 1px solid #333; background: transparent; color: #333;
+				padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 13px;
+				transition: background-color 0.3s, color 0.3s;
+			}
+			.lang-switch button:hover { background: rgba(0, 123, 255, 0.15); }
+			.lang-switch button.active { background: #007BFF; border-color: #007BFF; color: #fff; }
+			@media (max-width: 768px) { .site-header { flex-wrap: wrap; gap: 10px; } }
 		</style>
 	</head>
 	<body>
@@ -451,13 +463,18 @@
 			<div class="logo"><b>Dream Scary</b></div>
 			<nav class="main-nav">
 				<ul>
-					<li><a href="#home-video" aria-label="Go to Home section">Home</a></li>
-					<li><a href="#skills" aria-label="Go to Skills section">Skills</a></li>
-					<li><a href="#career" aria-label="Go to Work section">Career</a></li>
-					<li><a href="#education" aria-label="Go to Education section">Education</a></li>
-					<li><a href="#others" aria-label="Go to Others section">Others</a></li>
+					<li><a href="#home-video" aria-label="Go to Home section"><span data-i18n="nav_home">Home</span></a></li>
+					<li><a href="#skills" aria-label="Go to Skills section"><span data-i18n="nav_skills">Skills</span></a></li>
+					<li><a href="#career" aria-label="Go to Work section"><span data-i18n="nav_career">Career</span></a></li>
+					<li><a href="#education" aria-label="Go to Education section"><span data-i18n="nav_edu">Education</span></a></li>
+					<li><a href="#others" aria-label="Go to Others section"><span data-i18n="nav_others">Others</span></a></li>
 				</ul>
 			</nav>
+			<div class="lang-switch" role="group" aria-label="Language">
+				<button type="button" data-lang="en">EN</button>
+				<button type="button" data-lang="de">DE</button>
+				<button type="button" data-lang="zh">中文</button>
+			</div>
 		</header>
 
 		<section id="home-video" class="video-section">
@@ -467,7 +484,7 @@
 			</video>
 			<button id="unmute-btn" aria-label="Toggle video mute">Unmute</button>
 			<div class="scroll-down" onclick="scrollToNext()">
-				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 8 14 10">
 					<path d="M12 16l-6-6h12z" />
 				</svg>
 			</div>
@@ -476,8 +493,8 @@
 		<section id="about-me" class="about-section">
 			<img src="assets/Face3.jpg" alt="Yi Jiong Portrait" class="portrait js-fade-in">
 			<div class="about-text">
-				<h2 class="js-animate-on-scroll">Hi, It's<b>Yi Jiong</b></h2>
-				<p class="js-animate-on-scroll"><b>Previous Geophysics Master’s student</b> at Karlsruhe Institute of Technology
+				<h2 class="js-animate-on-scroll"><span data-i18n="about_h">Hi, It's<b>Yi Jiong</b></span></h2>
+				<p class="js-animate-on-scroll"><span data-i18n="about_p"><b>Previous Geophysics Master’s student</b> at Karlsruhe Institute of Technology
 					with cross-disciplinary expertise in seismic data processing,
 					geophysical modelling, environmental monitoring and digital marketing. Former <b>Geophysical
 						Engineer</b> at Guangdong Environmental Protection Institute, with experience in subsurface
@@ -485,34 +502,34 @@
 					, geodetic monitoring and sustainability assessment. Published <b>Author</b> of <i>an art-science
 						installation on carbon neutrality.</i>Passionate about bridging <i>science, creativity, business and global collaboration </i>to create
 					sustainable
-					solutions.
+					solutions.</span>
 				</p>
 			</div>
 		</section>
 <section id="skills">
-			<h2>Skills</h2>
+			<h2><span data-i18n="sk_h">Skills</span></h2>
 			
 			<P><ul>
 			<li>
-				<b>Software:</b><br><br>
-				MATLAB, FCP, REVEAL <i>(Proficient)</i>
-					<br>QGIS, GMT, Auto CAD, Adobe Audition, TauP <i>(Intermediate)</i>  
+				<b><span data-i18n="sk_soft">Software:</span></b><br><br>
+				MATLAB, FCP, REVEAL <i><span data-i18n="lvl_p">(Proficient)</span></i>
+					<br>QGIS, GMT, Auto CAD, Adobe Audition, TauP <i><span data-i18n="lvl_i">(Intermediate)</span></i>  
 			</li><br>
 			<li>
-				<b>Programming:</b> <br><br>
-				Python, C, HTML, Java Script, CSS, Fortran <i>(Intermediate)</i>
+				<b><span data-i18n="sk_prog">Programming:</span></b> <br><br>
+				Python, C, HTML, Java Script, CSS, Fortran <i><span data-i18n="lvl_i">(Intermediate)</span></i>
 			</li><br>
 			<li>
-				<b>Detection Equipment:</b> <br><br>
-				Total Station, Ground Penetrating Radar (RD100), QV, CCTV <i>(Proficient)</i><br>
-				GPR Array, Magnetometer, Gravimeter, MT <i>(Intermediate)</i>
+				<b><span data-i18n="sk_eq">Detection Equipment:</span></b> <br><br>
+				<span data-i18n="eq1">Total Station, Ground Penetrating Radar (RD100), QV, CCTV</span> <i><span data-i18n="lvl_p">(Proficient)</span></i><br>
+				<span data-i18n="eq2">GPR Array, Magnetometer, Gravimeter, MT</span> <i><span data-i18n="lvl_i">(Intermediate)</span></i>
 			</li><br>
 			<li>
-				<b>Language:</b><br><br> English (C1), German (B1), Chinese
+				<b><span data-i18n="sk_lang">Language:</span></b><br><br> <span data-i18n="langs">English (C1), German (B1), Chinese</span>
 			</li><br>
 				<li>
-					<b>Certificate:</b><br><br>
-					Driving licence <i>(Chinese and notified), </i>LVMH certificate <i>(Supply Chain), </i>Propagator Certificate
+					<b><span data-i18n="sk_cert">Certificate:</span></b><br><br>
+					<span data-i18n="certs">Driving licence <i>(Chinese and notified), </i>LVMH certificate <i>(Supply Chain), </i>Propagator Certificate</span>
 					
 				</li>
 			</ul></P>
@@ -521,7 +538,7 @@
 
 
 		<section id="career">
-			<h2>Work Experience</h2>
+			<h2><span data-i18n="w_h">Work Experience</span></h2>
 			<div class="logo-container">
 				<img src="assets/HBZY.png" alt="Guangdong Environmental Protection Institute">
 				<img src="assets/ZTF_Logo.jpg" alt="Chow Tai Fook">
@@ -529,24 +546,24 @@
 			</div>
 			<button onclick="toggleDetails('work-details')" aria-label="Toggle Work Details">More Details</button>
 			<div id="work-details" class="details">
-				<h3>Work Experience Details</h3>
+				<h3><span data-i18n="w_h3">Work Experience Details</span></h3>
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Guangdong Environmental Protection Institute</strong> | Geophysical Engineer |
-							Jul 2023 - Apr 2025</p>
+						<p><span data-i18n="w1_t"><strong>Guangdong Environmental Protection Institute</strong> | Geophysical Engineer |
+							Jul 2023 - Apr 2025</span></p>
 						<ul>
-							<li>Built subsurface models by integrating seismic and
+							<li><span data-i18n="w1a">Built subsurface models by integrating seismic and
 								geomagnetic datasets; validated interpretations against
-								geologic constraints.</li>
-							<li>Contributed to a geodetic monitoring platform for mines
+								geologic constraints.</span></li>
+							<li><span data-i18n="w1b">Contributed to a geodetic monitoring platform for mines
 								(data ingestion, QC, and reporting workflows) to track
-								deformation and risk.</li>
-							<li>Supported life-cycle assessment (LCA)
+								deformation and risk.</span></li>
+							<li><span data-i18n="w1c">Supported life-cycle assessment (LCA)
 								studies to inform sustainability strategies and
-								compliance documentation.</li>
-							<li>Applied Python/MATLAB and seismic tools (e.g., GMT, Reveal, TauP)
-								across standard processing steps and visualization.</li>
+								compliance documentation.</span></li>
+							<li><span data-i18n="w1d">Applied Python/MATLAB and seismic tools (e.g., GMT, Reveal, TauP)
+								across standard processing steps and visualization.</span></li>
 						</ul>
 
 					</div>
@@ -554,26 +571,26 @@
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Chow Tai Fook Jewelry</strong> | Intern | Jan 2023 - Apr 2023</p>
+						<p><span data-i18n="w2_t"><strong>Chow Tai Fook Jewelry</strong> | Intern | Jan 2023 - Apr 2023</span></p>
 						<ul>
-							<li>Performed customer data analysis and
-								segmentation to inform sub-brand positioning and product messaging.</li>
-							<li>Built preliminary customer
-								persona models to guide creative direction and channel selection.</li>
-							<li>Supported advertising asset production and delivery for digital placements
-								, coordinating with design and media teams.</li>
+							<li><span data-i18n="w2a">Performed customer data analysis and
+								segmentation to inform sub-brand positioning and product messaging.</span></li>
+							<li><span data-i18n="w2b">Built preliminary customer
+								persona models to guide creative direction and channel selection.</span></li>
+							<li><span data-i18n="w2c">Supported advertising asset production and delivery for digital placements
+								, coordinating with design and media teams.</span></li>
 						</ul>
 					</div>
 				</div>
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Luzhou Meteorological Bureau</strong> | Intern | Jun 2020 - Feb 2022</p>
+						<p><span data-i18n="w3_t"><strong>Luzhou Meteorological Bureau</strong> | Intern | Jun 2020 - Feb 2022</span></p>
 						<ul>
-							<li>Processed and interpreted EM data to
-								support local weather and environmental analytics.</li>
-							<li>Assisted in UI/feature planning and basic
-								development tasks for a weather application prototype.</li>
+							<li><span data-i18n="w3a">Processed and interpreted EM data to
+								support local weather and environmental analytics.</span></li>
+							<li><span data-i18n="w3b">Assisted in UI/feature planning and basic
+								development tasks for a weather application prototype.</span></li>
 
 						</ul>
 						<img src="assets/Seis_1.jpeg" alt="Company 3 Office" onclick="toggleDetails('work-details')">
@@ -599,7 +616,7 @@
 			
 			
 		<section id="education">
-			<h2>Education</h2>
+			<h2><span data-i18n="e_h">Education</span></h2>
 			<div class="logo-container">
 				<img src="assets/KIT Logo.png" alt="KIT">
 				<img src="assets/ENEB.jpg" alt="UI">
@@ -608,17 +625,17 @@
 			<button onclick="toggleDetails('education-details')" aria-label="Toggle Education Details">More
 				Details</button>
 			<div id="education-details" class="details">
-				<h3>Education Details</h3>
+				<h3><span data-i18n="e_h3">Education Details</span></h3>
 				<div class="experience-item">
 
 					<div>
-						<p><strong>KIT</strong>- Karlsruhe Institute of Technology | Master of Geophysics | Apr 2025 -
-							Now</p>
+						<p><span data-i18n="e1_t"><strong>KIT</strong>- Karlsruhe Institute of Technology | Master of Geophysics | Apr 2025 -
+							Now</span></p>
 						<ul>
-							<li>Coursework spans seismic processing/modeling, inversion & tomography, InSAR data processing and Borehole technology; emphasises quantitative analysis and computational methods.
+							<li><span data-i18n="e1a">Coursework spans seismic processing/modeling, inversion & tomography, InSAR data processing and Borehole technology; emphasises quantitative analysis and computational methods.</span>
 								
 							</li>
-							<li>Worked on InSAR data analysis and joint Grond running (Pyrocko) for best earthquake solutions with the consideration of isotropy.</li>
+							<li><span data-i18n="e1b">Worked on InSAR data analysis and joint Grond running (Pyrocko) for best earthquake solutions with the consideration of isotropy.</span></li>
 						</ul>
 						
 					</div>
@@ -626,18 +643,18 @@
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Universidad Internacional Isabel I de Castilla</strong> | Master of Digital Marketing
+						<p><span data-i18n="e2_t"><strong>Universidad Internacional Isabel I de Castilla</strong> | Master of Digital Marketing
 							&
-							E-Commerce and MBA(diploma) | Jan 2024 - Oct 2024</p>
+							E-Commerce and MBA(diploma) | Jan 2024 - Oct 2024</span></p>
 						<ul>
-							<li>Covered go-to-market, analytics, and strategy—complementing
-							technical background with commercial and managerial skills.
+							<li><span data-i18n="e2a">Covered go-to-market, analytics, and strategy—complementing
+							technical background with commercial and managerial skills.</span>
 								
 							</li>
-							<li>Core courses:
+							<li><span data-i18n="e2b">Core courses:
 							Neuro-linguistic programming, Financial management, Community management, Web
-							positioning. </li>
-							<li>Average Score: 78.1 - Digital Marketing | 82.5 - MBA</li>
+							positioning.</span> </li>
+							<li><span data-i18n="e2c">Average Score: 78.1 - Digital Marketing | 82.5 - MBA</span></li>
 						</ul>
 							
 					</div>
@@ -645,14 +662,14 @@
 				<div class="experience-item">
 
 					<div>
-						<p><strong>China University of Geosciences</strong> | Bachelor of Geophysics
-							| Sep 2019 - Jun 2023</p>
+						<p><span data-i18n="e3_t"><strong>China University of Geosciences</strong> | Bachelor of Geophysics
+							| Sep 2019 - Jun 2023</span></p>
 						<ul>
-							<li>Built fundamentals in seismology, geophysical data analysis, geomagnetism, gravity, and
-							computational modelling; both well-equipped in research and applications.
+							<li><span data-i18n="e3a">Built fundamentals in seismology, geophysical data analysis, geomagnetism, gravity, and
+							computational modelling; both well-equipped in research and applications.</span>
 								
 							</li>
-							<li>Average Score: 84.1</li>
+							<li><span data-i18n="e3b">Average Score: 84.1</span></li>
 						</ul>
 							<img src="assets/SKL1.PNG" alt="School 1 Campus" onclick="toggleDetails('education-details')">
 					<img src="assets/BBQ_1.jpeg" alt="School 2 Campus" onclick="toggleDetails('education-details')">
@@ -670,30 +687,30 @@
 		
 
 		<section id="others">
-			<h2>Others</h2>
+			<h2><span data-i18n="o_h">Others</span></h2>
 			<button onclick="toggleDetails('others-details')" aria-label="Toggle Others Details">More Details</button>
 			<div id="others-details" class="details">
-				<h3>Others Details</h3>
+				<h3><span data-i18n="o_h3">Others Details</span></h3>
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Experiment Foundation Projection at CUG</strong> | Main Reseacher |
-							Dec 2020 - Feb 2022</p>
-						<p>Research on coupling relationship between the Source-to-Sink system and its response to 
-							diverse geomorphology in the lower uplift of continental lake/lacustrine basins</p>
+						<p><span data-i18n="o1_t"><strong>Experiment Foundation Projection at CUG</strong> | Main Reseacher |
+							Dec 2020 - Feb 2022</span></p>
+						<p><span data-i18n="o1_d">Research on coupling relationship between the Source-to-Sink system and its response to 
+							diverse geomorphology in the lower uplift of continental lake/lacustrine basins</span></p>
 						<ul>
-							<li>For the modern bulge (Kobdo Bulge in northwestern Mongolia), a DEM model was used to pick up the basin and 
+							<li><span data-i18n="o1a">For the modern bulge (Kobdo Bulge in northwestern Mongolia), a DEM model was used to pick up the basin and 
 								analyze the basin using ArcGis software, and the slope, slope direction and elevation of the bulge and the 
 								peripheral lake basin were analyzed, and the geomorphology of the source area, transport channel, outlet 
-								and sedimentary fan of the single source-sink unit were studied and coupled.</li>
-							<li>For the ancient bulge (Huizhou-Lufeng low bulge), the interpretation of seismic data and the construction of a 
+								and sedimentary fan of the single source-sink unit were studied and coupled.</span></li>
+							<li><span data-i18n="o1b">For the ancient bulge (Huizhou-Lufeng low bulge), the interpretation of seismic data and the construction of a 
 								stratigraphic framework are carried out, according to which the paleomorphology is restored, the single 
 								source area basin unit is delineated according to the geomorphic high point, watershed ridge, water divide, ridge line and outlet, and the sedimentary 
 								fan boundary is delineated according to the seismic profile, so that each source 
-								sink unit is clarified and the quantitative-level coupling model is finally extracted.</li>
-							<li>Ancient and modern comparative study, and finally analyze 
+								sink unit is clarified and the quantitative-level coupling model is finally extracted.</span></li>
+							<li><span data-i18n="o1c">Ancient and modern comparative study, and finally analyze 
 								he main control factors and briefly study the reservoir 
-								properties of sedimentary fans under the influence of different coupled models.</li>
+								properties of sedimentary fans under the influence of different coupled models.</span></li>
 							
 						</ul>
 
@@ -702,13 +719,13 @@
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Campus Variety Show Direction</strong> | Director |
-							Sep 2022 - Jan 2023</p>
+						<p><span data-i18n="o2_t"><strong>Campus Variety Show Direction</strong> | Director |
+							Sep 2022 - Jan 2023</span></p>
 						<ul>
-							<li>Be responsible for script writing, event planning, and host of the 5th program (search for more details
-							in <a href="https://space.bilibili.com/1033754474?spm_id_from=333.337.0.0" target="blank"><i>Bilibili</i></a>)</li>
-							<li>PR, sponsored by <i>TMall Campus</i> and <i>Sketchers</i></li>
-							<li>Advertising shooting <i>(Sketchers)</i></li>
+							<li><span data-i18n="o2a">Be responsible for script writing, event planning, and host of the 5th program (search for more details
+							in</span> <a href="https://space.bilibili.com/1033754474?spm_id_from=333.337.0.0" target="blank"><i>Bilibili</i></a>)</li>
+							<li><span data-i18n="o2b">PR, sponsored by <i>TMall Campus</i> and <i>Sketchers</i></span></li>
+							<li><span data-i18n="o2c">Advertising shooting <i>(Sketchers)</i></span></li>
 						</ul>
 
 					</div>
@@ -716,10 +733,10 @@
 				<div class="experience-item">
 
 					<div>
-						<p><strong>Volunteering Experiences</strong></p>
+						<p><strong><span data-i18n="o3_t">Volunteering Experiences</span></strong></p>
 						<ul>
-							<li>WWOOF - World Wide Opportunity in Organic Farms | Feb 2024 - Mar 2024
-							<li>Think Tree - <a href="https://t.me/thinktree_official" target="_blank">Swiss-Based Africa Tree Planting Organization</a> | May 2024 - now</li>
+							<li><span data-i18n="o3a">WWOOF - World Wide Opportunity in Organic Farms | Feb 2024 - Mar 2024</span>
+							<li>Think Tree - <a href="https://t.me/thinktree_official" target="_blank"><span data-i18n="o3b">Swiss-Based Africa Tree Planting Organization</span></a> <span data-i18n="o3c">| May 2024 - now</span></li>
 						</ul>
 						
 						<img src="assets/Farm_2.jpeg" alt="Valunteer" onclick="toggleDetails('education-details')">
@@ -765,7 +782,7 @@
 			const unmuteBtn = document.getElementById('unmute-btn');
 			unmuteBtn.addEventListener('click', () => {
 				video.muted = !video.muted;
-				unmuteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+				unmuteBtn.textContent = video.muted ? UI[currentLang].unmute : UI[currentLang].mute;
 			});
 
 			// ===== Blur, Opacity, and Header Background on Scroll =====
@@ -796,31 +813,31 @@
 				const isActive = details.classList.contains('active');
 				details.classList.toggle('active');
 				const button = details.previousElementSibling;
-				button.textContent = isActive ? 'More Details' : 'Hide Details';
+				button.textContent = isActive ? UI[currentLang].more : UI[currentLang].hide;
 			}
 
-			//=====图片渐显====//
+			// ===== Image Fade-In ===== //
 			document.addEventListener("DOMContentLoaded", function() {
 				const fadeInObserver = new IntersectionObserver((entries, observer) => {
 					entries.forEach(entry => {
 						if (entry.isIntersecting) {
-							// 当元素进入视口，添加 'visible' 类
+							// When the element enters the viewport, add the 'visible' class
 							entry.target.classList.add('visible');
-							// 动画触发后，停止观察
+							// Stop observing after the animation has been triggered
 							observer.unobserve(entry.target);
 						}
 					});
 				}, {
-					threshold: 0.2 // 元素可见 20% 时触发
+					threshold: 0.2 // Trigger when 20% of the element is visible
 				});
 
-				// 寻找所有需要渐显的元素并开始观察
+				// Find all elements that need to fade in and start observing
 				const elementsToFadeIn = document.querySelectorAll('.js-fade-in');
 				elementsToFadeIn.forEach(el => {
 					fadeInObserver.observe(el);
 				});
 			});
-			// =====文字飞入======//
+			// ===== Text Fly-In ===== //
 			function scrollToNext() {
 				window.scrollTo({
 					top: window.innerHeight,
@@ -830,25 +847,25 @@
 			document.addEventListener("DOMContentLoaded", function() {
 				const animationObserver = new IntersectionObserver((entries, observer) => {
 					entries.forEach(entry => {
-						// 当目标元素进入视口时
+						// When the target element enters the viewport
 						if (entry.isIntersecting) {
 							const elementsToAnimate = entry.target.querySelectorAll(
 								'.js-animate-on-scroll');
 							elementsToAnimate.forEach(el => {
-								// 为元素添加 Animate.css 的类来触发动画
+								// Add Animate.css classes to the element to trigger the animation
 								el.classList.add('animate__animated', 'animate__fadeInRight');
 							});
 
-							// 动画触发后，停止观察该元素，以确保动画只播放一次
+							// Stop observing the element after triggering so the animation plays only once
 							observer.unobserve(entry.target);
 						}
 					});
 				}, {
-					// threshold: 0.1 表示目标元素至少有 10% 进入视口时触发
+					// threshold: 0.1 triggers when at least 10% of the target element is in the viewport
 					threshold: 0.1
 				});
 
-				// 选择要观察的目标区域
+				// Select the target area to observe
 				const aboutSection = document.getElementById('about-me');
 				if (aboutSection) {
 					animationObserver.observe(aboutSection);
@@ -858,18 +875,18 @@
 				const photos = document.querySelectorAll('.stacked-photo');
 				const container = document.querySelector('.photo-stack-container');
 
-				// 设置图片堆叠的范围
+				// Set the range for the stacked images
 				const containerWidth = container.offsetWidth;
 				const containerHeight = container.offsetHeight;
 
 				photos.forEach(photo => {
-					// 随机生成位置和旋转角度
-					const randomLeft = Math.random() * (containerWidth - 250); // 250 是图片宽度
-					const randomTop = Math.random() * (containerHeight - 200); // 200 是图片大致高度，可调整
-					const randomRotation = Math.random() * 20 - 10; // 旋转角度在 -10 到 10 度之间
-					const randomZIndex = Math.floor(Math.random() * photos.length); // 随机层级
+					// Randomly generate position and rotation angle
+					const randomLeft = Math.random() * (containerWidth - 250); // 250 is the image width
+					const randomTop = Math.random() * (containerHeight - 200); // 200 is the approximate image height, adjustable
+					const randomRotation = Math.random() * 20 - 10; // Rotation angle between -10 and 10 degrees
+					const randomZIndex = Math.floor(Math.random() * photos.length); // Random stacking order
 
-					// 应用随机样式
+					// Apply random styles
 					photo.style.left = `${randomLeft}px`;
 					photo.style.top = `${randomTop}px`;
 					photo.style.transform = `rotate(${randomRotation}deg)`;
@@ -879,6 +896,44 @@
 			
 		
 			
+					// ===== Language Switcher (EN / DE / 中文) =====
+			// English text is read from the page itself; German and Chinese come from the tables below.
+			const I18N = { en: {}, de: {"nav_home": "Start", "nav_skills": "Kenntnisse", "nav_career": "Karriere", "nav_edu": "Ausbildung", "nav_others": "Weiteres", "about_h": "Hallo, ich bin <b>Yi Jiong</b>", "about_p": "<b>Ehemaliger Master-Student der Geophysik</b> am Karlsruher Institut für Technologie mit fachübergreifender Expertise in seismischer Datenverarbeitung, geophysikalischer Modellierung, Umweltmonitoring und digitalem Marketing. Zuvor <b>Geophysik-Ingenieur</b> am Guangdong Environmental Protection Institute, mit Erfahrung in Untergrundmodellierung, geodätischem Monitoring und Nachhaltigkeitsbewertung. Veröffentlichter <b>Autor</b> einer <i>Kunst-Wissenschafts-Installation zur Klimaneutralität.</i> Ich verbinde mit Leidenschaft <i>Wissenschaft, Kreativität, Wirtschaft und internationale Zusammenarbeit</i>, um nachhaltige Lösungen zu schaffen.", "sk_h": "Kenntnisse", "sk_soft": "Software:", "sk_prog": "Programmierung:", "sk_eq": "Messgeräte:", "sk_lang": "Sprachen:", "sk_cert": "Zertifikate:", "lvl_p": "(Sehr gute Kenntnisse)", "lvl_i": "(Gute Kenntnisse)", "eq1": "Tachymeter, Bodenradar (RD100), QV, CCTV", "eq2": "GPR-Array, Magnetometer, Gravimeter, Magnetotellurik (MT)", "langs": "Englisch (C1), Deutsch (B1), Chinesisch", "certs": "Führerschein <i>(chinesisch, beglaubigt), </i>LVMH-Zertifikat <i>(Lieferkette), </i>Propagator-Zertifikat", "w_h": "Berufserfahrung", "w_h3": "Details zur Berufserfahrung", "w1_t": "<strong>Guangdong Environmental Protection Institute</strong> | Geophysik-Ingenieur | Jul. 2023 – Apr. 2025", "w1a": "Erstellung von Untergrundmodellen durch Integration seismischer und geomagnetischer Datensätze; Validierung der Interpretationen anhand geologischer Randbedingungen.", "w1b": "Mitarbeit an einer geodätischen Monitoring-Plattform für Bergwerke (Datenerfassung, Qualitätskontrolle und Berichts-Workflows) zur Überwachung von Deformationen und Risiken.", "w1c": "Unterstützung von Ökobilanzstudien (LCA) als Grundlage für Nachhaltigkeitsstrategien und Compliance-Dokumentation.", "w1d": "Einsatz von Python/MATLAB und seismischen Werkzeugen (z. B. GMT, Reveal, TauP) in den üblichen Verarbeitungsschritten und für die Visualisierung.", "w2_t": "<strong>Chow Tai Fook Jewelry</strong> | Praktikant | Jan. 2023 – Apr. 2023", "w2a": "Durchführung von Kundendatenanalysen und Segmentierung als Grundlage für die Positionierung von Untermarken und die Produktkommunikation.", "w2b": "Entwicklung erster Kunden-Persona-Modelle zur Orientierung bei kreativer Ausrichtung und Kanalwahl.", "w2c": "Unterstützung bei Produktion und Auslieferung von Werbemitteln für digitale Platzierungen in Abstimmung mit Design- und Medienteams.", "w3_t": "<strong>Luzhou Meteorological Bureau</strong> | Praktikant | Jun. 2020 – Feb. 2022", "w3a": "Verarbeitung und Interpretation elektromagnetischer (EM) Daten zur Unterstützung lokaler Wetter- und Umweltanalysen.", "w3b": "Mitarbeit bei der UI-/Funktionsplanung und bei grundlegenden Entwicklungsaufgaben für einen Wetter-App-Prototyp.", "e_h": "Ausbildung", "e_h3": "Details zur Ausbildung", "e1_t": "<strong>KIT</strong> – Karlsruher Institut für Technologie | Master Geophysik | Apr. 2025 – heute", "e1a": "Studieninhalte: seismische Prozessierung und Modellierung, Inversion und Tomographie, InSAR-Datenverarbeitung und Bohrlochtechnik; Schwerpunkt auf quantitativer Analyse und numerischen Methoden.", "e1b": "Arbeit an InSAR-Datenanalyse und gemeinsamen Grond-Läufen (Pyrocko), um unter Berücksichtigung der Isotropie die besten Erdbebenlösungen zu bestimmen.", "e2_t": "<strong>Universidad Internacional Isabel I de Castilla</strong> | Master in Digitalem Marketing &amp; E-Commerce und MBA (Diplom) | Jan. 2024 – Okt. 2024", "e2a": "Inhalte: Markteinführung, Analytik und Strategie – als Ergänzung des technischen Hintergrunds um kaufmännische und Management-Kompetenzen.", "e2b": "Kernfächer: Neurolinguistisches Programmieren, Finanzmanagement, Community-Management, Web-Positionierung.", "e2c": "Durchschnittliche Punktzahl: 78,1 – Digitales Marketing | 82,5 – MBA", "e3_t": "<strong>China University of Geosciences</strong> | Bachelor Geophysik | Sep. 2019 – Jun. 2023", "e3a": "Grundlagen in Seismologie, geophysikalischer Datenanalyse, Geomagnetik, Gravimetrie und numerischer Modellierung erworben; gut gerüstet für Forschung und Anwendung.", "e3b": "Durchschnittliche Punktzahl: 84,1", "o_h": "Weiteres", "o_h3": "Weitere Details", "o1_t": "<strong>Experimentelles Grundlagenprojekt an der CUG</strong> | Hauptforscher | Dez. 2020 – Feb. 2022", "o1_d": "Untersuchung der Kopplung im Source-to-Sink-System und seiner Reaktion auf unterschiedliche Geomorphologie an niedrigen Aufwölbungen kontinentaler Seebecken", "o1a": "Für die rezente Aufwölbung (Kobdo-Aufwölbung im Nordwesten der Mongolei) wurde mit einem DEM-Modell das Becken abgegrenzt und in ArcGIS analysiert. Hangneigung, Exposition und Höhe der Aufwölbung und der umliegenden Seebecken wurden ausgewertet; die Geomorphologie von Liefergebiet, Transportkanal, Auslass und Schwemmfächer jeder Source-to-Sink-Einheit wurde untersucht und gekoppelt.", "o1b": "Für die fossile Aufwölbung (Huizhou-Lufeng-Tiefaufwölbung) wurden seismische Daten interpretiert und ein stratigraphisches Rahmenwerk erstellt, auf dessen Grundlage die Paläomorphologie rekonstruiert wurde. Anhand von geomorphologischen Hochpunkten, Wasserscheiden, Gratlinien und Auslässen wurde jede Liefergebiets-Beckeneinheit abgegrenzt, und anhand der seismischen Profile wurden die Schwemmfächergrenzen bestimmt. So wurde jede Source-to-Sink-Einheit geklärt und schließlich ein quantitatives Kopplungsmodell abgeleitet.", "o1c": "Vergleichende Untersuchung von fossilem und rezentem System, abschließend Analyse der Hauptsteuerungsfaktoren sowie kurze Untersuchung der Reservoireigenschaften der Schwemmfächer unter dem Einfluss verschiedener Kopplungsmodelle.", "o2_t": "<strong>Regie einer Campus-Varieté-Show</strong> | Regisseur | Sep. 2022 – Jan. 2023", "o2a": "Verantwortlich für Drehbuch, Veranstaltungsplanung und Moderation der 5. Sendung (weitere Details auf", "o2b": "Öffentlichkeitsarbeit, gefördert von <i>TMall Campus</i> und <i>Sketchers</i>", "o2c": "Werbedreh <i>(Sketchers)</i>", "o3_t": "Ehrenamtliches Engagement", "o3a": "WWOOF – World Wide Opportunities on Organic Farms | Feb. 2024 – März 2024", "o3b": "in der Schweiz ansässige Organisation für Baumpflanzungen in Afrika", "o3c": "| Mai 2024 – heute", "foot": "© 2025 Yi Jiong. Alle Rechte vorbehalten."}, zh: {"nav_home": "首页", "nav_skills": "技能", "nav_career": "职业经历", "nav_edu": "教育背景", "nav_others": "其他", "about_h": "你好，我是<b>Yi Jiong</b>", "about_p": "<b>前地球物理学硕士生</b>，就读于卡尔斯鲁厄理工学院，具备地震数据处理、地球物理建模、环境监测和数字营销等跨学科能力。曾任广东省环境保护研究院<b>地球物理工程师</b>，积累了地下建模、大地测量监测和可持续性评估方面的经验。<b>已发表作者</b>，作品为<i>一件以碳中和为主题的艺术与科学装置。</i>热衷于融合<i>科学、创意、商业与全球合作</i>，创造可持续的解决方案。", "sk_h": "技能", "sk_soft": "软件：", "sk_prog": "编程：", "sk_eq": "探测设备：", "sk_lang": "语言：", "sk_cert": "证书：", "lvl_p": "（熟练）", "lvl_i": "（中级）", "eq1": "全站仪、探地雷达（RD100）、QV、CCTV", "eq2": "GPR 阵列、磁力仪、重力仪、大地电磁（MT）", "langs": "英语（C1）、德语（B1）、中文", "certs": "驾驶证 <i>（中国驾照，已公证），</i>LVMH 证书 <i>（供应链），</i>Propagator 证书", "w_h": "工作经历", "w_h3": "工作经历详情", "w1_t": "<strong>广东省环境保护研究院</strong> | 地球物理工程师 | 2023年7月 – 2025年4月", "w1a": "整合地震与地磁数据集建立地下模型，并结合地质约束验证解释结果。", "w1b": "参与矿山大地测量监测平台的建设（数据接入、质量控制和报告流程），用于跟踪形变与风险。", "w1c": "支持生命周期评价（LCA）研究，为可持续发展策略和合规文件提供依据。", "w1d": "使用 Python/MATLAB 及地震工具（如 GMT、Reveal、TauP）完成常规处理流程与可视化。", "w2_t": "<strong>周大福珠宝</strong> | 实习生 | 2023年1月 – 2023年4月", "w2a": "开展客户数据分析与细分，为子品牌定位和产品传播提供依据。", "w2b": "建立初步的客户画像模型，指导创意方向和渠道选择。", "w2c": "协助制作并交付数字广告素材，并与设计和媒体团队协调配合。", "w3_t": "<strong>泸州市气象局</strong> | 实习生 | 2020年6月 – 2022年2月", "w3a": "处理并解释电磁（EM）数据，为本地天气与环境分析提供支持。", "w3b": "协助天气应用原型的界面与功能规划及基础开发工作。", "e_h": "教育背景", "e_h3": "教育背景详情", "e1_t": "<strong>KIT</strong> – 卡尔斯鲁厄理工学院 | 地球物理学硕士 | 2025年4月 – 至今", "e1a": "课程涵盖地震数据处理与建模、反演与层析成像、InSAR 数据处理和钻孔技术，注重定量分析与计算方法。", "e1b": "开展 InSAR 数据分析，并联合运行 Grond（Pyrocko），在考虑各向同性的条件下求取最优地震解。", "e2_t": "<strong>卡斯蒂利亚伊莎贝尔一世国际大学</strong> | 数字营销与电子商务硕士及 MBA（文凭） | 2024年1月 – 2024年10月", "e2a": "涵盖市场进入、数据分析与战略，为技术背景补充商业和管理能力。", "e2b": "核心课程：神经语言程序学、财务管理、社群管理、网络定位。", "e2c": "平均分：78.1（数字营销）| 82.5（MBA）", "e3_t": "<strong>中国地质大学</strong> | 地球物理学学士 | 2019年9月 – 2023年6月", "e3a": "系统学习地震学、地球物理数据分析、地磁学、重力学和计算建模，具备科研与应用两方面的能力。", "e3b": "平均分：84.1", "o_h": "其他", "o_h3": "其他详情", "o1_t": "<strong>中国地质大学实验基金项目</strong> | 主要研究人员 | 2020年12月 – 2022年2月", "o1_d": "研究陆相湖盆低凸起中源—汇系统的耦合关系及其对不同地貌的响应", "o1a": "针对现代凸起（蒙古西北部的科布多凸起），利用 DEM 模型提取盆地，并在 ArcGIS 软件中进行分析；分析凸起及周边湖盆的坡度、坡向和高程，研究单个源—汇单元的物源区、搬运通道、出口和沉积扇的地貌特征并进行耦合。", "o1b": "针对古凸起（惠州—陆丰低凸起），进行地震资料解释并建立地层格架，据此恢复古地貌；依据地貌高点、分水岭、山脊线和出口划分单个物源区盆地单元，并依据地震剖面划定沉积扇边界，从而明确各源—汇单元，最终提取定量耦合模型。", "o1c": "开展古今对比研究，分析主控因素，并简要研究不同耦合模式影响下沉积扇的储层性质。", "o2_t": "<strong>校园文艺晚会导演组</strong> | 导演 | 2022年9月 – 2023年1月", "o2a": "负责第5期节目的剧本撰写、活动策划和主持（更多详情请见", "o2b": "公关工作，由 <i>天猫校园</i> 和 <i>斯凯奇</i> 赞助", "o2c": "广告拍摄 <i>（斯凯奇）</i>", "o3_t": "志愿者经历", "o3a": "WWOOF——世界有机农场机会组织 | 2024年2月 – 2024年3月", "o3b": "总部位于瑞士的非洲植树组织", "o3c": "| 2024年5月 – 至今", "foot": "© 2025 Yi Jiong. 保留所有权利。"} };
+			const UI = {"en": {"more": "More Details", "hide": "Hide Details", "unmute": "Unmute", "mute": "Mute"}, "de": {"more": "Mehr Details", "hide": "Details ausblenden", "unmute": "Ton an", "mute": "Ton aus"}, "zh": {"more": "查看详情", "hide": "收起详情", "unmute": "开启声音", "mute": "静音"}};
+			const META = {"en": "Yi Jiong's portfolio showcasing education, work experience, and hobbies.", "de": "Portfolio von Yi Jiong mit Ausbildung, Berufserfahrung und Hobbys.", "zh": "Yi Jiong 的个人作品集，展示教育背景、工作经历和兴趣爱好。"};
+			let currentLang = 'en';
+
+			function applyLang(lang) {
+				if (!I18N[lang]) lang = 'en';
+				currentLang = lang;
+				document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const text = I18N[lang][el.dataset.i18n];
+					if (text !== undefined) el.innerHTML = text;
+				});
+				unmuteBtn.textContent = video.muted ? UI[lang].unmute : UI[lang].mute;
+				document.querySelectorAll('.details').forEach(d => {
+					d.previousElementSibling.textContent = d.classList.contains('active') ? UI[lang].hide : UI[lang].more;
+				});
+				document.querySelectorAll('.lang-switch button').forEach(b => {
+					b.classList.toggle('active', b.dataset.lang === lang);
+				});
+				document.querySelector('meta[name="description"]').setAttribute('content', META[lang]);
+				try { localStorage.setItem('cv-lang', lang); } catch (e) {}
+			}
+
+			document.addEventListener('DOMContentLoaded', function() {
+				// Capture the original English text before any switching
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					I18N.en[el.dataset.i18n] = el.innerHTML;
+				});
+				document.querySelectorAll('.lang-switch button').forEach(b => {
+					b.addEventListener('click', () => applyLang(b.dataset.lang));
+				});
+				let saved = 'en';
+				try { saved = localStorage.getItem('cv-lang') || 'en'; } catch (e) {}
+				applyLang(saved);
+			});
 		</script>
 		<footer class="contact-section">
 		<div class="contact-content">
@@ -896,7 +951,7 @@
 			</div>
 		</div>
 		<p style="margin-top: 30px; font-size: 0.9em; color: rgba(255, 255, 255, 0.7);">
-			© 2025 Yi Jiong. All Rights Reserved.
+			<span data-i18n="foot">© 2025 Yi Jiong. All Rights Reserved.</span>
 		</p>
 	</footer>
 	</body>
